@@ -1,0 +1,24 @@
+version: 1
+
+frontend:
+  # The 'phases' define the steps of your CI/CD process.
+  phases:
+    # 1. preBuild: Commands to run before the main build, typically for installing dependencies.
+    preBuild:
+      commands:
+        - npm install # or yarn install
+    # 2. build: Commands to execute the build process.
+    build:
+      commands:
+        - npm run build # or yarn run build
+  # The 'artifacts' section defines what files to deploy after a successful build.
+  artifacts:
+    # 'baseDirectory' is the folder containing the build output (e.g., 'build' for Create React App, '.next' for Next.js, 'dist' for Vue/Angular).
+    baseDirectory: dist
+    # 'files' specifies which files within the baseDirectory to include in the deployment. '**/*' includes all files and folders.
+    files:
+      - '**/*'
+  # The 'cache' section is optional but highly recommended to speed up future builds by caching common dependencies.
+  cache:
+    paths:
+      - node_modules/**/*
